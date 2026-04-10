@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoWear — Одяг зі змістом</title>
+  <meta name="description" content="EcoWear — екологічний одяг українського виробництва. Носи відповідально. Вдягай майбутнє." />
+  <style>
+    :root {
+      --bg: #f4f1e8;
+      --surface: rgba(255,255,255,0.84);
+      --surface-strong: #ffffff;
+      --text: #233127;
+      --muted: #607063;
+      --accent: #3d6b4d;
+      --accent-dark: #2f523b;
+      --accent-soft: #dce8dc;
+      --line: rgba(35, 49, 39, 0.12);
+      --shadow: 0 16px 40px rgba(35, 49, 39, 0.10);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(122, 156, 108, 0.18), transparent 30%),
+        radial-gradient(circle at right, rgba(91, 131, 97, 0.10), transparent 25%),
+        linear-gradient(180deg, #f7f5ef 0%, #eef3ea 100%);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 245, 239, 0.82);
+      border-bottom: 1px solid rgba(35, 49, 39, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand strong {
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav a {
+      font-weight: 600;
+      color: var(--muted);
+      position: relative;
+      transition: color .25s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    nav a:hover,
+    nav a.active { color: var(--text); }
+    nav a:hover::after,
+    nav a.active::after { transform: scaleX(1); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chip,
+    .btn,
+    .btn-outline {
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      background: rgba(61, 107, 77, 0.10);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .btn {
+      padding: 13px 22px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(61, 107, 77, 0.18);
+    }
+
+    .btn:hover,
+    .btn-outline:hover,
+    .card:hover,
+    .feature:hover,
+    .review:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      padding: 12px 20px;
+      background: transparent;
+      color: var(--accent-dark);
+      border: 1px solid rgba(61, 107, 77, 0.28);
+    }
+
+    main section { scroll-margin-top: 96px; }
+
+    .hero {
+      padding: 72px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(61,107,77,0.18), transparent 70%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero-copy p {
+      font-size: 1.08rem;
+      color: #445547;
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(61,107,77,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .hero-visual {
+      padding: 18px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 16px;
+    }
+
+    .hero-visual img {
+      height: 100%;
+      min-height: 520px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    .visual-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+    }
+
+    .visual-note strong { display: block; }
+    .visual-note span { color: var(--muted); font-size: 0.92rem; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 0;
+    }
+
+    .features,
+    .products,
+    .benefits,
+    .reviews-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .features {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 18px 0 8px;
+    }
+
+    .feature,
+    .card,
+    .benefit,
+    .review,
+    .faq-item,
+    .cta-box,
+    .filters {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.58);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+    }
+
+    .feature {
+      padding: 24px;
+    }
+
+    .feature .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: var(--accent-soft);
+      margin-bottom: 18px;
+    }
+
+    .feature p,
+    .benefit p,
+    .review p,
+    .faq-item p,
+    .card .meta,
+    .card .desc {
+      color: var(--muted);
+    }
+
+    .catalog {
+      padding: 50px 0 28px;
+    }
+
+    .filters {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr auto;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filters input,
+    .filters select {
+      width: 100%;
+      border: 1px solid rgba(35,49,39,0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font: inherit;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .filters input:focus,
+    .filters select:focus {
+      border-color: rgba(61,107,77,0.45);
+      box-shadow: 0 0 0 4px rgba(61,107,77,0.08);
+    }
+
+    .products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      overflow: hidden;
+    }
+
+    .card-image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(180deg, #e7ece4, #d9e1d7);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+
+    .card:hover .card-image img { transform: scale(1.05); }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(61,107,77,0.12);
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.16rem;
+      margin-bottom: 6px;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-weight: 800;
+      color: var(--accent-dark);
+      font-size: 1.1rem;
+    }
+
+    .material {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .card .btn,
+    .card .btn-outline {
+      flex: 1;
+      text-align: center;
+    }
+
+    .about,
+    .reviews,
+    .faq,
+    .cta,
+    footer {
+      padding: 48px 0;
+    }
+
+    .about-grid,
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .benefits {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .benefit,
+    .cta-box {
+      padding: 26px;
+    }
+
+    .about-main {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.58);
+    }
+
+    .about-main ul {
+      padding-left: 18px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .review { padding: 24px; }
+    .review strong { display: block; margin-bottom: 8px; }
+
+    .stars {
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: #d49f28;
+      margin-bottom: 10px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      padding: 20px 22px;
+    }
+
+    .faq-item h4 { margin-bottom: 8px; }
+
+    .cta-box {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cta-box.dark {
+      background: linear-gradient(180deg, #355d44 0%, #274a35 100%);
+      color: #fff;
+    }
+
+    .cta-box.dark p,
+    .cta-box.dark li,
+    .cta-box.dark .meta-note { color: rgba(255,255,255,0.82); }
+
+    .meta-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding-top: 14px;
+      padding-bottom: 36px;
+    }
+
+    .footer-box {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 20px;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.58);
+      box-shadow: var(--shadow);
+    }
+
+    .footer-box p,
+    .footer-box li,
+    .footer-box a {
+      color: var(--muted);
+    }
+
+    .footer-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.6);
+      color: var(--muted);
+      border: 1px dashed rgba(61,107,77,0.18);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .about-grid,
+      .cta-grid,
+      .footer-box {
+        grid-template-columns: 1fr;
+      }
+
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .filters { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        padding: 14px 0;
+      }
+
+      .hero-copy,
+      .about-main,
+      .feature,
+      .benefit,
+      .review,
+      .cta-box,
+      .faq-item {
+        padding: 22px;
+      }
+
+      .hero { padding-top: 38px; }
+      .hero-visual img { min-height: 360px; }
+      .stats,
+      .features,
+      .products,
+      .benefits,
+      .reviews-grid,
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .card-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <strong>EcoWear</strong>
+        <span>Носи відповідально. Вдягай майбутнє.</span>
+      </a>
+
+      <nav>
+        <a href="#hero">Головна</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#about">Про бренд</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="chip">Кошик: <span id="cart-count">0</span></div>
+        <button class="btn-outline" type="button" onclick="scrollToSection('catalog')">Купити</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Екологічний магазин одягу</div>
+          <h1>Одяг зі змістом для тих, хто обирає якість, а не fast fashion</h1>
+          <p>
+            EcoWear пропонує стильний та етичний одяг, виготовлений в Україні. Ми створюємо речі з натуральних матеріалів,
+            які служать довше, виглядають сучасно та підтримують усвідомлене споживання.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn" type="button" onclick="scrollToSection('catalog')">Перейти до каталогу</button>
+            <button class="btn-outline" type="button" onclick="scrollToSection('about')">Дізнатися більше</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>7</strong>
+              <span>базових позицій у стартовій колекції</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>акцент на натуральні тканини та довговічність</span>
+            </div>
+            <div class="stat">
+              <strong>Made in UA</strong>
+              <span>виробництво та дизайн в Україні</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" alt="Екологічний жіночий одяг у природних відтінках" />
+          <div class="visual-note">
+            <div>
+              <strong>Нова колекція EcoWear</strong>
+              <span>Натуральні тканини, м’яка палітра, сучасний український стиль</span>
+            </div>
+            <button class="btn" type="button" onclick="scrollToSection('catalog')">Обрати</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="features">
+        <article class="feature">
+          <div class="icon">🌿</div>
+          <h3>Свідомі матеріали</h3>
+          <p>Льон, коноплі, бавовна, вовна та шовк — акцент на природних тканинах і комфорті щодня.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">🇺🇦</div>
+          <h3>Вироблено в Україні</h3>
+          <p>Локальний дизайн і пошиття підтримують українське виробництво та скорочують логістичний слід.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">♻️</div>
+          <h3>Альтернатива fast fashion</h3>
+          <p>Ми пропонуємо якісний одяг, який не втрачає форму після кількох прань і не виходить з моди за сезон.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">🤍</div>
+          <h3>Стиль без компромісів</h3>
+          <p>Сучасний мінімалізм, природна кольорова гама та речі, що легко поєднуються між собою.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Каталог EcoWear</div>
+            <h2>Стартова колекція екологічного одягу</h2>
+          </div>
+          <p>
+            Обирайте речі за назвою, матеріалом або ціною. У картках уже вказані ключові властивості виробів для зручного вибору.
+          </p>
+        </div>
+
+        <div class="filters">
+          <input type="text" id="search" placeholder="Пошук: сукня, джинси, шовк..." />
+          <select id="materialFilter">
+            <option value="all">Усі матеріали</option>
+            <option value="льон">Льон</option>
+            <option value="коноплі">Коноплі</option>
+            <option value="бавовна">Бавовна</option>
+            <option value="вовна">Вовна</option>
+            <option value="шовк">Шовк</option>
+          </select>
+          <select id="priceFilter">
+            <option value="all">Усі ціни</option>
+            <option value="under1000">До 1000 грн</option>
+            <option value="1000to1500">1000–1500 грн</option>
+            <option value="over1500">Понад 1500 грн</option>
+          </select>
+          <button class="btn-outline" type="button" onclick="resetFilters()">Скинути</button>
+        </div>
+
+        <div class="products" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-main">
+          <div class="eyebrow">Про бренд</div>
+          <h2>EcoWear — це відповідь на проблему дешевої одноразової моди</h2>
+          <p>
+            Щодня тисячі людей купують fast fashion: одяг, який швидко зношується, погано тримає форму та створює надмірне
+            навантаження на довкілля. EcoWear пропонує інший підхід — менше, але краще.
+          </p>
+          <p>
+            Ми створюємо речі, які мають естетичну й практичну цінність: натуральні тканини, лаконічний дизайн, комфортний крій
+            і прозора ідея бренду. Це вибір для людей, які хочуть виглядати сучасно та водночас діяти відповідально.
+          </p>
+          <ul>
+            <li>усвідомлене споживання замість імпульсивних покупок;</li>
+            <li>якісні тканини та речі на кілька сезонів;</li>
+            <li>мінімалістичний дизайн, який не втрачає актуальності;</li>
+            <li>підтримка локального українського виробництва.</li>
+          </ul>
+        </div>
+
+        <div class="benefits">
+          <article class="benefit">
+            <h3>Доставка та оплата</h3>
+            <p>Доставка по Україні 1–3 робочі дні. Доступна оплата карткою на сайті або післяплатою при отриманні.</p>
+          </article>
+          <article class="benefit">
+            <h3>Повернення</h3>
+            <p>Повернення або обмін можливі протягом 14 днів відповідно до чинного законодавства України.</p>
+          </article>
+          <article class="benefit">
+            <h3>Пакування</h3>
+            <p>Мінімалістичне пакування без зайвого пластику — акцент на охайності, безпеці речей та меншому обсязі відходів.</p>
+          </article>
+          <article class="benefit">
+            <h3>Капсульний підхід</h3>
+            <p>Колекція зібрана так, щоб позиції легко поєднувалися між собою в повсякденному гардеробі.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Довіра клієнтів</div>
+            <h2>Що кажуть про EcoWear</h2>
+          </div>
+          <p>Відгуки візуально підтримують ідею бренду: спокійний стиль, комфорт у носінні та відчуття якісної речі.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <strong>Олена, Київ</strong>
+            <p>Лляна сукня виглядає дорого й дуже приємна до тіла. Саме той випадок, коли річ справді хочеться носити часто.</p>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <strong>Марія, Львів</strong>
+            <p>Сподобалась ідея бренду та кольорова гама. Речі легко поєднуються, а тканини відчуваються якісно вже з першого дотику.</p>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <strong>Ірина, Одеса</strong>
+            <p>Футболка з мерсеризованої бавовни тримає форму, а джинси мають хороший крій. Виглядає мінімалістично і сучасно.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">FAQ</div>
+            <h2>Поширені запитання</h2>
+          </div>
+          <p>Короткі відповіді на найчастіші питання про матеріали, замовлення та сервіс.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h4>Чому EcoWear позиціонується як екологічний бренд?</h4>
+            <p>Ми робимо акцент на натуральних тканинах, довговічності речей, лаконічному дизайні та локальному виробництві в Україні.</p>
+          </article>
+          <article class="faq-item">
+            <h4>Чи можна оформити замовлення онлайн?</h4>
+            <p>Так, сайт передбачає каталог, додавання товарів у кошик і готову основу для подальшого підключення форми замовлення чи платіжної системи.</p>
+          </article>
+          <article class="faq-item">
+            <h4>Чи підходять ці речі для капсульного гардероба?</h4>
+            <p>Так. Колекція підібрана так, щоб сукні, футболка, штани, спідниця, светр і джинси легко комбінувалися між собою.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-grid">
+        <div class="cta-box dark">
+          <div class="eyebrow" style="color:#d8ead9;">EcoWear</div>
+          <h2>Обирай одяг, який відображає твої цінності</h2>
+          <p>
+            Сучасний стиль може бути відповідальним. Почни з базових речей, які служитимуть довше, ніж один сезон.
+          </p>
+          <button class="btn" type="button" onclick="scrollToSection('catalog')">Переглянути товари</button>
+        </div>
+        <div class="cta-box">
+          <h3>Що вже оптимізовано в цій версії сайту</h3>
+          <p class="meta-note">
+            Оновлено структуру, кольорову гаму, каталог, карточки товарів, секції бренду, фільтри, адаптивність і загальну стилістику під екологічний магазин одягу.
+          </p>
+          <ul>
+            <li>семантичні секції та краща візуальна ієрархія;</li>
+            <li>натуральна палітра кольорів;</li>
+            <li>реальні позиції одягу й фільтрація каталогу;</li>
+            <li>преміальні картки товарів із фото;</li>
+            <li>адаптивний дизайн для телефона й ноутбука.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <div>
+        <strong>EcoWear</strong>
+        <p>Одяг зі змістом. Для тих, хто хоче виглядати стильно та підтримувати усвідомлене споживання.</p>
+      </div>
+      <div>
+        <strong>Розділи</strong>
+        <ul>
+          <li><a href="#hero">Головна</a></li>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#about">Про бренд</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Контакти</strong>
+        <ul>
+          <li>Email: hello@ecowear.ua</li>
+          <li>Instagram: @ecowearclths</li>
+          <li>Україна • онлайн-магазин</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        name: "Сукня максі льон",
+        price: 1800,
+        material: "льон",
+        category: "сукня",
+        badge: "Best seller",
+        desc: "Вільний силует, натуральна фактура та універсальний відтінок для літнього гардероба.",
+        img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80",
+        alt: "Лляна максі-сукня у природному стилі"
+      },
+      {
+        name: "Сукня міні коноплі",
+        price: 1300,
+        material: "коноплі",
+        category: "сукня",
+        badge: "New",
+        desc: "Легка мінісукня з дихаючої тканини для міського ритму та відпусток.",
+        img: "https://images.unsplash.com/photo-1747396206869-75ea57b325ce?auto=format&fit=crop&w=900&q=80",
+        alt: "Коротка сукня з натуральної тканини"
+      },
+      {
+        name: "Джинси бавовна",
+        price: 1700,
+        material: "бавовна",
+        category: "джинси",
+        badge: "Capsule",
+        desc: "Щільний денім із комфортною посадкою — база для повсякденних поєднань.",
+        img: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=900&q=80",
+        alt: "Бавовняні жіночі джинси прямого крою"
+      },
+      {
+        name: "Футболка мерсеризована бавовна",
+        price: 600,
+        material: "бавовна",
+        category: "футболка",
+        badge: "Daily",
+        desc: "Гладка фактура, охайний вигляд і базовий крій для капсульного гардероба.",
+        img: "https://images.unsplash.com/photo-1759572095384-1a7e646d0d4f?auto=format&fit=crop&w=900&q=80",
+        alt: "Біла футболка з мерсеризованої бавовни"
+      },
+      {
+        name: "Светр вовна",
+        price: 1200,
+        material: "вовна",
+        category: "светр",
+        badge: "Soft touch",
+        desc: "М’який теплий светр у нейтральному кольорі для прохолодної погоди.",
+        img: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=80",
+        alt: "Вовняний светр у мінімалістичному стилі"
+      },
+      {
+        name: "Спідниця шовк",
+        price: 1000,
+        material: "шовк",
+        category: "спідниця",
+        badge: "Elegant",
+        desc: "Легка шовкова спідниця з м’яким блиском для денних і вечірніх образів.",
+        img: "https://images.unsplash.com/photo-1708363390932-15e8a29c0f56?auto=format&fit=crop&w=900&q=80",
+        alt: "Шовкова спідниця у натуральному відтінку"
+      },
+      {
+        name: "Штани шовк",
+        price: 800,
+        material: "шовк",
+        category: "штани",
+        badge: "Light fit",
+        desc: "Вільний крій і плавний рух тканини — комфортний варіант для теплої пори.",
+        img: "https://images.unsplash.com/photo-1770294758967-6ed2b93ce42c?auto=format&fit=crop&w=900&q=80",
+        alt: "Жіночі шовкові штани в природному стилі"
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('ecowearCart')) || [];
+
+    const catalogGrid = document.getElementById('catalog-grid');
+    const cartCount = document.getElementById('cart-count');
+    const searchInput = document.getElementById('search');
+    const materialFilter = document.getElementById('materialFilter');
+    const priceFilter = document.getElementById('priceFilter');
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('main section[id]');
+
+    function updateCartCount() {
+      cartCount.textContent = cart.length;
+    }
+
+    function formatPrice(value) {
+      return new Intl.NumberFormat('uk-UA').format(value) + ' грн';
+    }
+
+    function renderProducts(list) {
+      if (!list.length) {
+        catalogGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>Нічого не знайдено</h3>
+            <p>Спробуйте змінити пошуковий запит або скинути фільтри.</p>
+          </div>
+        `;
+        return;
+      }
+
+      catalogGrid.innerHTML = list.map((product) => `
+        <article class="card">
+          <div class="card-image">
+            <img src="${product.img}" alt="${product.alt}" loading="lazy" />
+            <div class="badge">${product.badge}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <h3>${product.name}</h3>
+                <div class="material">${product.material}</div>
+              </div>
+              <div class="price">${formatPrice(product.price)}</div>
+            </div>
+            <p class="desc">${product.desc}</p>
+            <p class="meta">Категорія: ${product.category}</p>
+            <div class="card-actions">
+              <button class="btn" type="button" onclick="addToCart('${product.name}')">До кошика</button>
+              <button class="btn-outline" type="button" onclick="showProduct('${product.name}')">Деталі</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(name) {
+      const product = products.find(item => item.name === name);
+      if (!product) return;
+      cart.push(product);
+      localStorage.setItem('ecowearCart', JSON.stringify(cart));
+      updateCartCount();
+      alert(`«${product.name}» додано до кошика.`);
+    }
+
+    function showProduct(name) {
+      const product = products.find(item => item.name === name);
+      if (!product) return;
+      alert(`${product.name}\nМатеріал: ${product.material}\nЦіна: ${formatPrice(product.price)}\n\n${product.desc}`);
+    }
+
+    function filterProducts() {
+      const search = searchInput.value.trim().toLowerCase();
+      const material = materialFilter.value;
+      const price = priceFilter.value;
+
+      const filtered = products.filter(product => {
+        const matchesSearch = [product.name, product.material, product.category, product.desc]
+          .join(' ')
+          .toLowerCase()
+          .includes(search);
+
+        const matchesMaterial = material === 'all' || product.material === material;
+
+        let matchesPrice = true;
+        if (price === 'under1000') matchesPrice = product.price < 1000;
+        if (price === '1000to1500') matchesPrice = product.price >= 1000 && product.price <= 1500;
+        if (price === 'over1500') matchesPrice = product.price > 1500;
+
+        return matchesSearch && matchesMaterial && matchesPrice;
+      });
+
+      renderProducts(filtered);
+    }
+
+    function resetFilters() {
+      searchInput.value = '';
+      materialFilter.value = 'all';
+      priceFilter.value = 'all';
+      renderProducts(products);
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    searchInput.addEventListener('input', filterProducts);
+    materialFilter.addEventListener('change', filterProducts);
+    priceFilter.addEventListener('change', filterProducts);
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          event.preventDefault();
+          scrollToSection(href.slice(1));
+        }
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 120;
+        if (window.scrollY >= top) current = section.id;
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    renderProducts(products);
+    updateCartCount();
+  </script>
+</body>
+</html>
